@@ -23,5 +23,5 @@ jobs:
         run: |
           npm install -g @google/gemini-cli
           git diff origin/${{ github.base_ref }}...HEAD > diff.txt
-          gemini -p "Bạn là chuyên gia review code. Hãy đọc đoạn git diff sau và chỉ ra các lỗi bảo mật, lỗi logic hoặc điểm cần tối ưu bằng tiếng Việt ngắn gọn, rõ ràng: $(cat diff.txt)" > review.md
+          gemini -m gemini-2.5-flash -p "Bạn là chuyên gia review code. Hãy đọc đoạn git diff sau và chỉ ra các lỗi bảo mật, lỗi logic hoặc điểm cần tối ưu bằng tiếng Việt ngắn gọn, rõ ràng: $(cat diff.txt)" > review.md
           gh pr comment $PR_NUMBER --body-file review.md
