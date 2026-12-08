@@ -8,6 +8,6 @@ function loginUser(username, password) {
     console.log("Đang xử lý...");
   }
 
-  // Lỗi 3: Hàm tính toán thiếu kiểm tra chia cho 0
+  // Lỗi 3: Hàm tính toán thiếu kiểm tra chia cho 0 
   return 100 / 0;
 }
